@@ -1,4 +1,7 @@
+import { Fragment, useLayoutEffect, useRef } from 'react';
 import { contact, education, profile, RESUME_PDF } from '../data/resume';
+import { gsap, MOTION_OK } from '../lib/gsap';
+import { EASE } from './motion/tokens';
 
 const TITLE_BLOCK = [
   { label: 'Name', value: profile.name },
@@ -8,6 +11,23 @@ const TITLE_BLOCK = [
 ];
 
 export default function Hero() {
+  const nameRef = useRef<HTMLHeadingElement>(null);
+
+  // Masked rise: each letter slides up from behind its word's bottom edge, staggered left to right.
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
+      gsap.from(nameRef.current?.querySelectorAll('[data-letter]') ?? [], {
+        yPercent: 110,
+        duration: 0.9,
+        ease: EASE.out,
+        stagger: 0.035,
+        delay: 0.1,
+      });
+    });
+    return () => mm.revert();
+  }, []);
+
   return (
     <section id="top" aria-labelledby="hero-name" className="grid-paper border-b border-ink/15 pt-14">
       <div className="sheet grid gap-8 pb-10 pt-10 md:pt-20 lg:grid-cols-12 lg:gap-x-12 lg:pb-16">
@@ -15,8 +35,24 @@ export default function Hero() {
           <p className="label">
             {education.degree} · {education.school}
           </p>
-          <h1 id="hero-name" className="mt-3 text-5xl font-semibold leading-[0.95] tracking-tight sm:text-7xl lg:text-[6.5rem]">
-            {profile.name}
+          <h1
+            ref={nameRef}
+            id="hero-name"
+            aria-label={profile.name}
+            className="mt-3 text-5xl font-semibold leading-[0.95] tracking-tight sm:text-7xl lg:text-[6.5rem]"
+          >
+            {profile.name.split(' ').map((word) => (
+              <Fragment key={word}>
+                {/* Each word clips its letters; the padding keeps descenders from being cut off. */}
+                <span aria-hidden="true" className="-mb-[0.1em] inline-block overflow-hidden pb-[0.1em] align-bottom">
+                  {[...word].map((letter, i) => (
+                    <span key={i} data-letter className="inline-block">
+                      {letter}
+                    </span>
+                  ))}
+                </span>{' '}
+              </Fragment>
+            ))}
           </h1>
           <p className="mt-6 max-w-3xl text-xl leading-snug text-ink sm:text-3xl">{profile.headline}</p>
 

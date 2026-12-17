@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { CaseStudy, Project } from '../data/resume';
 import { gsap, MOTION_OK } from '../lib/gsap';
+import { Odometer } from './motion/Odometer';
 import { TechChips } from './ui/TechChips';
 
 interface CaseStudyCardProps {
@@ -9,7 +10,7 @@ interface CaseStudyCardProps {
   isLead?: boolean;
 }
 
-function ResultBody({ cs, numberRef }: { cs: CaseStudy; numberRef: React.RefObject<HTMLSpanElement> }) {
+function ResultBody({ cs, shown }: { cs: CaseStudy; shown: number }) {
   if (!cs.figure) return <p className="mt-1 font-medium text-accent-ink">{cs.result}</p>;
   const { value, suffix, label, note } = cs.figure;
   return (
@@ -17,9 +18,8 @@ function ResultBody({ cs, numberRef }: { cs: CaseStudy; numberRef: React.RefObje
       <p className="sr-only">{cs.result}</p>
       <div aria-hidden="true" className="mt-1 flex items-baseline gap-3">
         <span className="text-5xl font-semibold leading-none tracking-tight text-accent">
-          <span ref={numberRef} className="inline-block min-w-[2ch] text-right tabular-nums">
-            {value}
-          </span>
+          {/* Padded to the final digit count so every digit rolls, none pops in. */}
+          <Odometer value={shown} format={{ minimumIntegerDigits: String(value).length }} />
           {suffix}
         </span>
         <span className="text-sm text-ink-soft">{label}</span>
@@ -34,11 +34,11 @@ function ResultBody({ cs, numberRef }: { cs: CaseStudy; numberRef: React.RefObje
 /** Whole card is clickable via the stretched button. */
 export function CaseStudyCard({ project, onOpen, isLead = false }: CaseStudyCardProps) {
   const rowsRef = useRef<HTMLDListElement>(null);
-  const numberRef = useRef<HTMLSpanElement>(null);
   const cs = project.caseStudy;
   const figureValue = cs?.figure?.value;
+  const [shownFigure, setShownFigure] = useState(figureValue ?? 0);
 
-  // Rules draw in like pen strokes, then each row's text settles; the result figure counts up.
+  // Rules draw in like pen strokes, then each row's text settles; the result figure rolls into place.
   useLayoutEffect(() => {
     const rows = rowsRef.current;
     if (!rows) return;
@@ -56,17 +56,10 @@ export function CaseStudyCard({ project, onOpen, isLead = false }: CaseStudyCard
         0.25,
       );
 
-      if (figureValue !== undefined && numberRef.current) {
-        const counter = { value: 0 };
-        const render = () => {
-          if (numberRef.current) numberRef.current.textContent = String(Math.round(counter.value));
-        };
-        render();
-        tl.to(counter, { value: figureValue, duration: 1.4, ease: 'power3.out', onUpdate: render }, 0.6);
-        return () => {
-          counter.value = figureValue;
-          render();
-        };
+      if (figureValue !== undefined) {
+        setShownFigure(0);
+        tl.call(() => setShownFigure(figureValue), undefined, 0.6);
+        return () => setShownFigure(figureValue);
       }
     });
     return () => mm.revert();
@@ -76,7 +69,7 @@ export function CaseStudyCard({ project, onOpen, isLead = false }: CaseStudyCard
     ? [
         { term: 'Problem', body: <p className="mt-1">{cs.problem}</p> },
         { term: 'What I built', body: <p className="mt-1">{cs.built}</p> },
-        { term: 'Result', body: <ResultBody cs={cs} numberRef={numberRef} /> },
+        { term: 'Result', body: <ResultBody cs={cs} shown={shownFigure} /> },
       ]
     : [];
 

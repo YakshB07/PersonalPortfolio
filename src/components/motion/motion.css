@@ -1,0 +1,19 @@
+/* Shared by src/components/motion. Additive only: nothing here targets an existing site element. */
+
+/* Theme wipe: drop the browser's default cross-fade so the circular reveal in ThemeToggle is the only effect.
+   These pseudo-elements exist only while a view transition runs. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Toast auto-dismiss bar. Linear on purpose: it is a progress indicator. */
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}

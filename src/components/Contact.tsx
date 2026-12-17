@@ -1,5 +1,50 @@
+import { useEffect, useState } from 'react';
 import { contact, profile, RESUME_PDF } from '../data/resume';
+import { CheckmarkDraw } from './motion/CheckmarkDraw';
 import { SectionHeader } from './ui/SectionHeader';
+
+const RESET_MS = 2500;
+
+/** Copies the email; the checkmark draws to confirm. Clipboard can be blocked, so failure says so. */
+function CopyEmail() {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+
+  useEffect(() => {
+    if (status === 'idle') return;
+    const id = window.setTimeout(() => setStatus('idle'), RESET_MS);
+    return () => window.clearTimeout(id);
+  }, [status]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setStatus('copied');
+    } catch {
+      setStatus('failed');
+    }
+  };
+
+  return (
+    <div className="mt-4 flex min-h-[44px] items-center gap-3">
+      <button type="button" onClick={copy} className="btn-ghost min-w-[9.5rem]">
+        {status === 'copied' ? (
+          <>
+            <span aria-hidden="true" className="flex">
+              <CheckmarkDraw play label="Copied" size={20} className="text-accent-ink" />
+            </span>
+            Copied
+          </>
+        ) : (
+          'Copy email'
+        )}
+      </button>
+      <span role="status" className="text-sm text-ink-soft">
+        {status === 'copied' && <span className="sr-only">Email address copied to clipboard.</span>}
+        {status === 'failed' && "Couldn't copy. Select the address above instead."}
+      </span>
+    </div>
+  );
+}
 
 export default function Contact() {
   return (
@@ -16,6 +61,7 @@ export default function Contact() {
             >
               {contact.email}
             </a>
+            <CopyEmail />
             <p className="mt-4 font-mono text-sm">
               <a href={contact.phoneHref} className="hover:text-accent-ink">
                 {contact.phone}
