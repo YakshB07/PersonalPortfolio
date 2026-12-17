@@ -1,4 +1,4 @@
-// Renders public/og-image.png (1200x630) and public/apple-touch-icon.png from SVG.
+// Renders public/og-image-v2.png (1200x630) and public/apple-touch-icon.png from SVG.
 // Run with: npm run make:og
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
@@ -27,10 +27,10 @@ const og = `
 </svg>`;
 
 async function main() {
-  await sharp(Buffer.from(og)).png().toFile('public/og-image.png');
+  await sharp(Buffer.from(og)).png().toFile('public/og-image-v2.png');
   const icon = await readFile('public/favicon.svg');
   await sharp(icon, { density: 600 }).resize(180, 180).png().toFile('public/apple-touch-icon.png');
-  console.log('wrote public/og-image.png and public/apple-touch-icon.png');
+  console.log('wrote public/og-image-v2.png and public/apple-touch-icon.png');
 }
 
 main().catch((err) => {

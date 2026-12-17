@@ -229,7 +229,6 @@ export const projects: Project[] = [
       'Analyzed sensor data and flight logs to identify instability sources and adjust controller gains accordingly.',
     ],
     tech: ['MATLAB', 'Simulink', 'PID Controllers'],
-    github: 'https://github.com/YakshB07',
     thumb: dof2Thumb,
     media: [
       { type: 'image', url: dof2, alt: 'Simulink model with encoder inputs, PID controller blocks, and saturation for the drone axes' },

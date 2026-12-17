@@ -30,6 +30,10 @@ describe('runCommand', () => {
 });
 
 describe('resume data', () => {
+  it('never claims the 35s cycle-time reduction', () => {
+    expect(JSON.stringify(experience)).not.toMatch(/35\s?s|35 seconds/i);
+  });
+
   it('has no standalone Spirol project (it lives in Experience)', () => {
     expect(findProject('spirol-cell')).toBeUndefined();
   });
