@@ -2,68 +2,59 @@ import { useLayoutEffect, useRef } from 'react';
 import { heroStat } from '../data/resume';
 import { gsap, MOTION_OK } from '../lib/gsap';
 
-/** 35s → 2s counter. Renders the final value; counts down from the start value when scrolled into view (motion OK only). */
+/** Spirol inspection cell throughput callout. The bar fills once per real cycle (~2s), on loop. */
 export default function CycleTimeStat() {
   const figureRef = useRef<HTMLElement>(null);
-  const numberRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
-  const ratio = heroStat.to / heroStat.from;
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
-      const counter = { value: heroStat.from };
-      const render = () => {
-        if (numberRef.current) numberRef.current.textContent = String(Math.round(counter.value));
-      };
-      render();
-      gsap
-        .timeline({ scrollTrigger: { trigger: figureRef.current, start: 'top 80%', once: true } })
-        .to(counter, { value: heroStat.to, duration: 2, ease: 'power3.inOut', onUpdate: render }, 0)
-        .fromTo(barRef.current, { scaleX: 1 }, { scaleX: ratio, duration: 2, ease: 'power3.inOut' }, 0);
-      return () => {
-        counter.value = heroStat.to;
-        render();
-      };
+      gsap.from(figureRef.current, {
+        opacity: 0,
+        y: 16,
+        duration: 0.7,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: figureRef.current, start: 'top 85%', once: true },
+      });
+      gsap.fromTo(
+        barRef.current,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: heroStat.value,
+          ease: 'none',
+          repeat: -1,
+          repeatDelay: 0.3,
+          scrollTrigger: { trigger: figureRef.current, start: 'top 85%', toggleActions: 'play pause resume pause' },
+        },
+      );
     });
     return () => mm.revert();
-  }, [ratio]);
+  }, []);
 
   return (
     <figure ref={figureRef} className="border border-ink bg-paper p-5 sm:p-6">
-      <figcaption className="label">Fig. 1: Cycle time, inspection cell</figcaption>
+      <figcaption className="label">Inspection cell throughput</figcaption>
 
       <p className="sr-only">
-        Cycle time cut from {heroStat.from} seconds to {heroStat.to} seconds, {heroStat.sub}.
+        About {heroStat.value}
+        {heroStat.unit} {heroStat.label}, {heroStat.sub}.
       </p>
-      <div aria-hidden="true" className="mt-2 flex items-end gap-3 font-mono leading-none">
-        <span className="text-7xl font-semibold tracking-tighter text-accent sm:text-8xl">
-          <span ref={numberRef} className="inline-block min-w-[2ch] text-right tabular-nums">
-            {heroStat.to}
-          </span>
+      <div aria-hidden="true" className="mt-2 flex items-end gap-3 leading-none">
+        <span className="text-7xl font-semibold tracking-tight text-accent sm:text-8xl">
+          ~{heroStat.value}
           {heroStat.unit}
         </span>
-        <span className="mb-2 text-lg text-ink-faint line-through decoration-1 sm:mb-3">
-          {heroStat.from}
-          {heroStat.unit}
-        </span>
+        <span className="mb-2 text-lg text-ink-soft sm:mb-3">{heroStat.label}</span>
       </div>
 
-      {/* Before/after bars on the same scale, so the after bar shows the actual ratio. */}
-      <div aria-hidden="true" className="mt-4 space-y-1.5 font-mono text-[0.7rem] text-ink-soft">
-        <div className="flex items-center gap-2">
-          <span className="w-12 shrink-0">before</span>
-          <div className="h-2 flex-1 bg-ink/80" />
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="w-12 shrink-0">after</span>
-          <div className="h-2 flex-1">
-            <div ref={barRef} className="h-full origin-left bg-accent" style={{ transform: `scaleX(${ratio})` }} />
-          </div>
-        </div>
+      {/* One fill = one part cycle. Static full bar when motion is reduced. */}
+      <div aria-hidden="true" className="mt-4 h-2 w-full bg-ink/15">
+        <div ref={barRef} className="h-full origin-left bg-accent" />
       </div>
 
-      <p aria-hidden="true" className="mt-4 font-mono text-sm font-semibold text-accent-ink">
+      <p aria-hidden="true" className="mt-4 text-sm font-semibold text-accent-ink">
         {heroStat.sub}
       </p>
     </figure>

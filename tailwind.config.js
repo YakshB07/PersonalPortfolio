@@ -1,18 +1,23 @@
 /** @type {import('tailwindcss').Config} */
+
+/** Colors come from CSS variables in src/index.css so light and dark share one set of class names. */
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        paper: { DEFAULT: '#F4F1EA', deep: '#EAE5DA' },
-        ink: { DEFAULT: '#17150F', soft: '#4F4A42', faint: '#5E584E' },
-        rule: '#CDC5B6',
+        paper: { DEFAULT: token('paper'), deep: token('paper-deep'), raised: token('paper-raised') },
+        ink: { DEFAULT: token('ink'), soft: token('ink-soft'), faint: token('ink-faint') },
+        rule: token('rule'),
         // Safety orange. `accent` for large figures/fills, `accent-ink` for text & buttons (AA on paper).
-        accent: { DEFAULT: '#E8590C', ink: '#B23A06' },
+        accent: { DEFAULT: token('accent'), ink: token('accent-ink') },
       },
       fontFamily: {
-        sans: ['"Space Grotesk Variable"', '"Space Grotesk"', 'ui-sans-serif', 'sans-serif'],
-        mono: ['"JetBrains Mono Variable"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        sans: ['"IBM Plex Sans Variable"', '"IBM Plex Sans"', 'ui-sans-serif', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       maxWidth: { sheet: '76rem' },
     },

@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef } from 'react';
 import { experience, findProject, type Role } from '../data/resume';
 import { gsap, MOTION_OK } from '../lib/gsap';
 import CycleTimeStat from './CycleTimeStat';
-import { Emphasized } from './ui/Emphasized';
 import { SectionHeader } from './ui/SectionHeader';
 
 interface ExperienceProps {
@@ -11,23 +10,11 @@ interface ExperienceProps {
 
 function RoleMeta({ role }: { role: Role }) {
   return (
-    <div className="font-mono text-xs leading-relaxed text-ink-soft md:pt-1.5 md:text-right">
+    <div className="text-sm leading-relaxed text-ink-soft md:pt-1.5 md:text-right">
       {role.dates && <p className="text-ink">{role.dates}</p>}
       {role.location && <p>{role.location}</p>}
       {role.featured && <p className="mt-1 text-accent-ink">Most recent</p>}
     </div>
-  );
-}
-
-function StatChips({ stats }: { stats: string[] }) {
-  return (
-    <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Key results">
-      {stats.map((stat) => (
-        <li key={stat} className="chip border-accent-ink/40 font-semibold text-accent-ink">
-          {stat}
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -50,8 +37,6 @@ function RoleEntry({ role, onOpenProject }: { role: Role; onOpenProject: (id: st
         </h3>
         <p className="mt-0.5 text-lg text-ink-soft">{role.company}</p>
 
-        {role.stats.length > 0 && <StatChips stats={role.stats} />}
-
         <div className={role.featured ? 'mt-5 grid gap-6 xl:grid-cols-[minmax(0,1fr)_19rem] xl:gap-8' : 'mt-5'}>
           {role.featured && (
             <div className="xl:order-last">
@@ -61,20 +46,28 @@ function RoleEntry({ role, onOpenProject }: { role: Role; onOpenProject: (id: st
           <ul className="max-w-3xl space-y-2.5 text-[0.98rem] leading-relaxed">
             {role.bullets.map((bullet) => (
               <li key={bullet} className="grid grid-cols-[1rem_1fr]">
-                <span aria-hidden="true" className="font-mono text-ink-faint">–</span>
-                <span>
-                  <Emphasized text={bullet} phrases={role.metrics} />
-                </span>
+                <span aria-hidden="true" className="text-ink-faint">–</span>
+                <span>{bullet}</span>
               </li>
             ))}
           </ul>
         </div>
 
+        {role.media && (
+          <div className="mt-5 max-w-3xl overflow-hidden border border-ink">
+            {role.media.type === 'video' ? (
+              <video src={role.media.url} aria-label={role.media.alt} controls muted playsInline preload="metadata" className="aspect-[16/9] w-full object-cover" />
+            ) : (
+              <img src={role.media.url} alt={role.media.alt} width={800} height={450} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
+            )}
+          </div>
+        )}
+
         {related && (
           <button
             type="button"
             onClick={() => onOpenProject(related.id)}
-            className="link mt-4 inline-flex min-h-[44px] items-center font-mono text-sm"
+            className="link mt-4 inline-flex min-h-[44px] items-center text-sm"
           >
             Also here: {related.title} →
           </button>
@@ -114,7 +107,7 @@ export default function Experience({ onOpenProject }: ExperienceProps) {
 
   return (
     <section id="experience" aria-labelledby="experience-heading" className="sheet py-14 md:py-20">
-      <SectionHeader index="02" title="Experience" headingId="experience-heading" note="Newest first" />
+      <SectionHeader title="Experience" headingId="experience-heading" note="Newest first" />
 
       <div className="relative">
         {/* Timeline rule: grey track + accent progress. Offset matches the marker column. */}

@@ -20,7 +20,7 @@ const og = `
   <text x="72" y="110" font-family="Courier New, monospace" font-size="24" letter-spacing="3" fill="${INK}" fill-opacity="0.7">ENGINEERING SCIENCE · WESTERN UNIVERSITY</text>
   <text x="72" y="210" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="92" fill="${INK}">Yaksh Butani</text>
   <text x="72" y="270" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="${INK}">Building robots end to end: controls, PLC logic, vision.</text>
-  <text x="72" y="470" font-family="Courier New, monospace" font-weight="700" font-size="150" fill="${ACCENT}">35s → 2s</text>
+  <text x="72" y="470" font-family="Courier New, monospace" font-weight="700" font-size="150" fill="${ACCENT}">~2s</text>
   <text x="72" y="530" font-family="Courier New, monospace" font-size="26" fill="${INK}">cycle time on the robot cell I built at Spirol</text>
   <line x1="24" y1="560" x2="1176" y2="560" stroke="${INK}" stroke-width="2"/>
   <text x="72" y="590" font-family="Courier New, monospace" font-size="20" fill="${INK}" fill-opacity="0.7">SEEKING SUMMER 2027 INTERNSHIPS · ROBOTICS · CONTROLS · EMBEDDED</text>

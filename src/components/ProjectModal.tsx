@@ -103,7 +103,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         aria-modal="true"
         aria-labelledby="project-modal-title"
         tabIndex={-1}
-        className="animate-sheet-in relative flex max-h-[92vh] w-full max-w-4xl flex-col border border-ink bg-paper shadow-[8px_8px_0_0_rgb(23_21_15)]"
+        className="animate-sheet-in relative flex max-h-[92vh] w-full max-w-4xl flex-col border border-ink bg-paper shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-ink px-4 py-2">
           <p className="label truncate">
@@ -114,7 +114,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-2 font-mono text-xs uppercase tracking-wider hover:text-accent-ink"
+            className="min-h-[44px] px-2 text-sm hover:text-accent-ink"
           >
             Close ✕
           </button>

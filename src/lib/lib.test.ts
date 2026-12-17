@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { runCommand } from './terminal';
-import { splitByPhrases } from './emphasize';
-import { experience, findProject, projects } from '../data/resume';
+import { contact, experience, findProject, projects } from '../data/resume';
 
 describe('runCommand', () => {
   it('prints identity for whoami', () => {
@@ -15,7 +14,7 @@ describe('runCommand', () => {
   });
 
   it('is case and whitespace insensitive', () => {
-    expect(runCommand('  CONTACT ').lines.join(' ')).toContain('yakshbutani07@gmail.com');
+    expect(runCommand('  CONTACT ').lines.join(' ')).toContain(contact.email);
   });
 
   it('prints one line per skill group', () => {
@@ -30,35 +29,7 @@ describe('runCommand', () => {
   });
 });
 
-describe('splitByPhrases', () => {
-  it('flags every phrase occurrence and preserves the full text', () => {
-    const text = 'Cut cycle time from 35s to 2s (2,000 to 4,000 parts/shift) by programming';
-    const parts = splitByPhrases(text, ['35s to 2s', '2,000 to 4,000 parts/shift']);
-    expect(parts.map((p) => p.text).join('')).toBe(text);
-    expect(parts.filter((p) => p.emphasized).map((p) => p.text)).toEqual([
-      '35s to 2s',
-      '2,000 to 4,000 parts/shift',
-    ]);
-  });
-
-  it('returns the text untouched when nothing matches', () => {
-    expect(splitByPhrases('plain', ['zzz'])).toEqual([{ text: 'plain', emphasized: false }]);
-  });
-
-  it('escapes regex characters in phrases', () => {
-    const parts = splitByPhrases('Built 10+ autonomous routines', ['10+ autonomous routines']);
-    expect(parts.some((p) => p.emphasized && p.text === '10+ autonomous routines')).toBe(true);
-  });
-});
-
 describe('resume data', () => {
-  it('every metric phrase actually appears in its role bullets', () => {
-    for (const role of experience) {
-      const all = role.bullets.join(' ');
-      for (const m of role.metrics) expect(all, `${role.id}: ${m}`).toContain(m);
-    }
-  });
-
   it('has no standalone Spirol project (it lives in Experience)', () => {
     expect(findProject('spirol-cell')).toBeUndefined();
   });

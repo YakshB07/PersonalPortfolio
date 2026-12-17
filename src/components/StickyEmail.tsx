@@ -18,7 +18,7 @@ export default function StickyEmail() {
       href={`mailto:${contact.email}`}
       aria-hidden={!isVisible}
       tabIndex={isVisible ? 0 : -1}
-      className={`btn-primary fixed bottom-4 right-4 z-40 shadow-[3px_3px_0_0_rgb(23_21_15)] transition-[opacity,transform] duration-200 md:hidden ${
+      className={`btn-primary fixed bottom-4 right-4 z-40 shadow-lg transition-[opacity,transform] duration-200 md:hidden ${
         isVisible ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
     >

@@ -9,7 +9,7 @@ interface ProjectsProps {
 function ProjectRegister({ items, onOpen }: { items: Project[]; onOpen: (id: string) => void }) {
   return (
     <div className="mt-16">
-      <h3 className="label mb-3">Other work: drawing register</h3>
+      {/* TODO(yaksh): 12-servo quadruped robot (Raspberry Pi + Python) may go here later. */}
       <ol className="border-t border-ink">
         {items.map((project, i) => (
           <li key={project.id} className="border-b border-ink/30">
@@ -39,15 +39,15 @@ export default function Projects({ onOpenProject }: ProjectsProps) {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="border-y border-ink/15 bg-paper-deep/60 py-14 md:py-20">
       <div className="sheet">
-        <SectionHeader index="03" title="Projects" headingId="projects-heading" note="Robotics & controls first" />
+        <SectionHeader title="Projects" headingId="projects-heading" note="Robotics & controls first" />
 
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:sticky lg:top-20 lg:col-span-7 lg:self-start">
-            <CaseStudyCard project={lead} index={0} onOpen={onOpenProject} isLead />
+            <CaseStudyCard project={lead} onOpen={onOpenProject} isLead />
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-            {rest.map((project, i) => (
-              <CaseStudyCard key={project.id} project={project} index={i + 1} onOpen={onOpenProject} />
+            {rest.map((project) => (
+              <CaseStudyCard key={project.id} project={project} onOpen={onOpenProject} />
             ))}
           </div>
         </div>

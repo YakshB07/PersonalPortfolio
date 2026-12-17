@@ -4,7 +4,7 @@ import { SectionHeader } from './ui/SectionHeader';
 export default function Awards() {
   return (
     <section id="awards" aria-labelledby="awards-heading" className="sheet py-14 md:py-20">
-      <SectionHeader index="05" title="Awards & Scholarships" headingId="awards-heading" />
+      <SectionHeader title="Awards & Scholarships" headingId="awards-heading" />
       <ol className="md:ml-[25%]">
         {awards.map((award, i) => (
           <li key={award.title} className="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-3 border-b border-ink/30 py-4 first:border-t first:border-ink">

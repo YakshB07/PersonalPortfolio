@@ -1,12 +1,10 @@
-import { contact, education, LAST_UPDATED, profile, RESUME_PDF } from '../data/resume';
+import { contact, education, profile, RESUME_PDF } from '../data/resume';
 
 const TITLE_BLOCK = [
-  { label: 'Drawn by', value: profile.name },
+  { label: 'Name', value: profile.name },
   { label: 'Discipline', value: profile.discipline },
   { label: 'Institution', value: education.school },
   { label: 'Location', value: profile.location },
-  { label: 'Rev', value: LAST_UPDATED },
-  { label: 'Sheet', value: '1 / 1' },
 ];
 
 export default function Hero() {
@@ -53,11 +51,11 @@ export default function Hero() {
 
       {/* Title block, as in the corner of a drawing sheet. */}
       <div className="sheet pb-8">
-        <dl className="grid grid-cols-2 border-l border-t border-ink sm:grid-cols-3 lg:grid-cols-6">
+        <dl className="grid grid-cols-2 border-l border-t border-ink lg:grid-cols-4">
           {TITLE_BLOCK.map((cell) => (
             <div key={cell.label} className="border-b border-r border-ink bg-paper px-3 py-2">
-              <dt className="label text-[0.62rem]">{cell.label}</dt>
-              <dd className="truncate font-mono text-sm">{cell.value}</dd>
+              <dt className="label">{cell.label}</dt>
+              <dd className="truncate text-sm">{cell.value}</dd>
             </div>
           ))}
         </dl>

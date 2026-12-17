@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { profile } from '../data/resume';
 import { Logo } from './ui/Logo';
+import { ThemeToggle } from './ui/ThemeToggle';
 
 const NAV_LINKS = [
   { href: '#experience', label: 'Experience' },
@@ -18,11 +19,11 @@ export default function Navigation() {
       <nav aria-label="Main" className="sheet flex h-14 items-center justify-between gap-4">
         <a
           href="#top"
-          className="group flex items-center gap-2.5 font-mono text-sm font-medium tracking-tight text-ink hover:text-accent-ink"
+          className="group flex items-center gap-2.5 text-[0.95rem] font-semibold text-ink hover:text-accent-ink"
         >
           <Logo className="h-7 w-7 shrink-0" />
           {profile.name}
-          <span className="ml-3 hidden text-ink-faint lg:inline">/ Robotics &amp; Controls</span>
+          <span className="ml-1 hidden font-normal text-ink-faint lg:inline">/ Robotics &amp; Controls</span>
         </a>
 
         <div className="flex items-center gap-1 sm:gap-2">
@@ -31,7 +32,7 @@ export default function Navigation() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="px-3 py-2 font-mono text-xs uppercase tracking-wider text-ink-soft hover:text-ink"
+                  className="px-3 py-2 text-sm text-ink-soft hover:text-ink"
                 >
                   {link.label}
                 </a>
@@ -39,13 +40,15 @@ export default function Navigation() {
             ))}
           </ul>
 
-          <a href="#resume" className="btn-primary min-h-[36px] px-3 py-1.5 text-xs">
+          <ThemeToggle />
+
+          <a href="#resume" className="btn-primary min-h-[36px] px-3 py-1.5 text-[0.8rem]">
             Resume
           </a>
 
           <button
             type="button"
-            className="min-h-[36px] px-2 font-mono text-xs uppercase tracking-wider text-ink md:hidden"
+            className="min-h-[36px] px-2 text-sm text-ink md:hidden"
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
             onClick={() => setIsMenuOpen((open) => !open)}

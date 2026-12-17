@@ -1,11 +1,39 @@
-@import '@fontsource-variable/space-grotesk';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* Space-separated RGB channels so Tailwind opacity modifiers (bg-ink/20) keep working. */
+  :root {
+    --paper: 244 241 234;
+    --paper-deep: 234 229 218;
+    --paper-raised: 255 255 255;
+    --ink: 23 21 15;
+    --ink-soft: 79 74 66;
+    --ink-faint: 94 88 78;
+    --rule: 205 197 182;
+    --accent: 232 89 12;
+    --accent-ink: 178 58 6;
+    color-scheme: light;
+  }
+
+  .dark {
+    --paper: 22 21 18;
+    --paper-deep: 30 28 24;
+    --paper-raised: 36 34 30;
+    --ink: 236 232 223;
+    --ink-soft: 184 177 165;
+    --ink-faint: 158 151 139;
+    --rule: 70 66 58;
+    --accent: 240 120 46;
+    --accent-ink: 245 145 84;
+    color-scheme: dark;
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
@@ -16,7 +44,7 @@
   }
 
   ::selection {
-    @apply bg-accent text-white;
+    @apply bg-accent text-paper;
   }
 
   :focus-visible {
@@ -37,9 +65,9 @@
 }
 
 @layer components {
-  /* Mono label, e.g. "DWG NO." or a date. */
+  /* Small secondary label, e.g. a field name or a date. */
   .label {
-    @apply font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-soft;
+    @apply text-[0.8rem] font-medium text-ink-soft;
   }
 
   .sheet {
@@ -51,10 +79,10 @@
   }
 
   .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 border px-5 py-2.5 font-mono text-sm font-medium uppercase tracking-wider transition-colors;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 border px-5 py-2.5 text-sm font-medium transition-colors;
   }
   .btn-primary {
-    @apply btn border-accent-ink bg-accent-ink text-white hover:bg-ink hover:border-ink;
+    @apply btn border-accent-ink bg-accent-ink text-paper hover:bg-ink hover:border-ink;
   }
   .btn-ghost {
     @apply btn border-ink bg-transparent text-ink hover:bg-ink hover:text-paper;
@@ -81,8 +109,8 @@
 
   /* Faint blueprint grid, used only behind the hero. */
   .grid-paper {
-    background-image: linear-gradient(to right, rgb(23 21 15 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(23 21 15 / 0.06) 1px, transparent 1px);
+    background-image: linear-gradient(to right, rgb(var(--ink) / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--ink) / 0.06) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 }

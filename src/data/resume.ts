@@ -42,13 +42,11 @@ export interface Role {
   dates?: string;
   location?: string;
   bullets: string[];
-  /** Substrings of bullets to render as bold accent metrics. */
-  metrics: string[];
-  /** Short stat chips shown next to the role. Built only from bullet facts. */
-  stats: string[];
   /** Project id this role links to, if any. */
   relatedProjectId?: string;
   featured?: boolean;
+  /** Optional photo or clip shown on the experience card. Rendered only when set. */
+  media?: Media;
 }
 
 export interface CaseStudy {
@@ -95,7 +93,7 @@ export interface AwardItem {
 
 /* ---------------------------------------------------------------- profile */
 
-export const LAST_UPDATED = '2026-10-10';
+export const LAST_UPDATED = '2026-12-17';
 
 export const RESUME_PDF = `${import.meta.env.BASE_URL}Yaksh_Butani_Resume.pdf`;
 
@@ -126,16 +124,16 @@ export const contact = {
 export const education = {
   school: 'Western University',
   degree: 'Bachelor of Engineering Science',
-  graduation: 'April 2030',
+  graduation: 'Expected Apr 2030',
   location: 'London, ON',
 };
 
 /** The single hero proof point. */
 export const heroStat = {
-  from: 35,
-  to: 2,
+  value: 2,
   unit: 's',
-  sub: '2,000 to 4,000 parts/shift',
+  label: 'cycle time',
+  sub: '2,000–4,000 parts/shift',
 };
 
 /* ------------------------------------------------------------- experience */
@@ -148,15 +146,17 @@ export const experience: Role[] = [
     dates: 'Jun 2026 – Aug 2026',
     location: 'Windsor, ON',
     featured: true,
+    // TODO(yaksh): add photo/clip (media: { type, url, alt })
     bullets: [
       'Independently designed and programmed a pass/fail inspection cell on an Epson C8 6-axis robot, owning mechanical design, wiring diagrams, and PLC/robot control logic.',
-      'Cut cycle time from 35s to 2s (2,000 to 4,000 parts/shift) by programming pick, controlled-drop, sensor-based detection, and sort sequencing in Epson RC+, including tool offsets and point teaching.',
-      'Converted AU-870 tolerance specs into a sensor-based detection method that catches sub-millimetre part sink.',
+      'Programmed pick, controlled-drop, sensor-based detection, and sort sequencing in Epson RC+, including tool offsets and point teaching, reaching a ~2s cycle time (2,000–4,000 parts/shift).',
+      'Programmed Allen-Bradley PLC ladder logic for cell I/O alongside Epson RC+/SPEL+ robot code.',
+      'Built an Allen-Bradley touchscreen operator HMI with live part counts, fault display, sort-type selection, and cycle start/stop control, logging data to a database sortable by error type and date.',
       'Integrated Keyence GC-1000 safety controllers and radar-based guarding into the RC700 system, meeting CSA compliance across production lines.',
-      'Built an operator HMI with live part counts, fault display, logging, sort-type selection, and cycle start/stop control.',
+      'Physically wired the cell I/O and safety controller, verifying circuits with a multimeter.',
+      'Converted AU-870 tolerance specs into a sensor-based detection method that catches sub-millimetre part sink.',
+      'Designed gauge brackets and part pilot pins in Onshape and drew the cell wiring diagrams in Fusion.',
     ],
-    metrics: ['35s to 2s', '2,000 to 4,000 parts/shift', 'sub-millimetre', 'CSA compliance'],
-    stats: ['sub-mm detection', 'CSA compliance'],
   },
   {
     id: 'uwindsor',
@@ -165,15 +165,14 @@ export const experience: Role[] = [
     dates: 'Jun 2025 – Aug 2025',
     location: 'Windsor, ON',
     relatedProjectId: 'drone',
+    // TODO(yaksh): add photo/clip
     bullets: [
       'Programmed a Universal Robots arm (URScript/PolyScope) with trajectory planning for collision-free pick-and-place on a moving conveyor.',
       'Designed a conveyor sorting line using a high-resolution camera, with grayscale conversion and thresholding to preprocess images.',
       'Trained a TensorFlow vision model to classify ripe vs. rotten tomatoes in real time, triggering arm motion as fruit entered the pick zone (96% accuracy).',
       'Synchronized conveyor speed, arm timing, and vision feedback, increasing throughput by 30%.',
-      'Debugged the vision pipeline through systematic testing, isolating failure points across camera input, preprocessing, and model output.',
+      'Troubleshot the vision pipeline through systematic testing, isolating failure points across camera input, preprocessing, and model output.',
     ],
-    metrics: ['96% accuracy', 'increasing throughput by 30%'],
-    stats: ['96% accuracy', '+30% throughput'],
   },
   {
     id: 'first',
@@ -181,15 +180,15 @@ export const experience: Role[] = [
     title: 'Programming Lead & Operator',
     dates: 'Sept 2023 – Apr 2026',
     location: 'Windsor, ON',
+    // TODO(yaksh): add photo/clip
     bullets: [
-      'Programmed robot software in C++, including swerve drive with field-oriented control, vision and encoder-based turret PID loops, and a motion-profiled multi-joint arm.',
+      "Programmed robot software in C++, including swerve drive with field-oriented control, vision and encoder-based turret PID loops, and a motion-profiled multi-joint arm, commanding motor controllers and sensors over the robot's CAN bus network.",
       'Built 10+ autonomous routines using sensor fusion and trajectory planning, cutting cycle times year-over-year by 30%.',
       'Developed a Limelight 4 and AprilTag localization system for field positioning and autonomous navigation.',
       'Tuned PID gains across drivetrain and arm subsystems through iterative field testing to balance speed and precision.',
       'Led a team of 7 student programmers through subsystem ownership and code reviews to maintain reliability under competition deadlines.',
+      'Used GitHub pull requests for code review and wrote tests for robot code, testing it in simulation.',
     ],
-    metrics: ['10+ autonomous routines', 'cutting cycle times year-over-year by 30%', 'team of 7 student programmers'],
-    stats: ['10+ autonomous routines', '−30% cycle time YoY', 'led 7 programmers'],
   },
   {
     id: 'obotz',
@@ -203,8 +202,6 @@ export const experience: Role[] = [
       'Created beginner-friendly robotics and automation concepts to bridge visual programming with real-world applications',
       'Mentored students through guided debugging sessions and hands-on coding demonstrations',
     ],
-    metrics: [],
-    stats: [],
   },
 ];
 
@@ -214,7 +211,7 @@ export const projects: Project[] = [
   {
     id: 'drone',
     title: '3-DOF Drone Stabilization',
-    tag: 'University of Windsor',
+    tag: 'University of Windsor', // TODO(yaksh): confirm where this project was done
     dates: 'Jun 2025 – Aug 2025',
     featured: true,
     caseStudy: {
@@ -266,8 +263,8 @@ export const projects: Project[] = [
     ],
     // TODO(Yaksh): the old site called this a "Hackathon Winner". Your awards list says
     // MasseyHacks was "Best Beginner". If this was that project, add it back here.
-    tech: ['Python', 'TensorFlow', 'HTML', 'CSS', 'JavaScript'],
-    github: 'https://github.com/YakshB07/OWP-Object-Detection-Model',
+    tech: ['Python', 'TensorFlow', 'JavaScript'],
+    github: 'https://github.com/YakshB07/OWP',
     thumb: plastic1Thumb,
     media: [
       { type: 'image', url: plastic1, alt: 'Ocean Plastic Object Detection project website landing page' },
@@ -382,7 +379,7 @@ export const projects: Project[] = [
 export const skills: SkillGroup[] = [
   {
     label: 'Robotics & Controls',
-    items: ['PLC programming', 'Epson RC+ / SPEL+', 'URScript / PolyScope', 'ROS2', 'PID tuning', 'Modbus RS485', 'Safety controllers', 'HMI design'],
+    items: ['PLC programming (Allen-Bradley ladder logic)', 'Epson RC+ / SPEL+', 'URScript / PolyScope', 'ROS2', 'PID tuning', 'Modbus RS485', 'CAN bus', 'Safety controllers', 'HMI design'],
   },
   {
     label: 'Languages',
@@ -394,7 +391,7 @@ export const skills: SkillGroup[] = [
   },
   {
     label: 'Tools & CAD',
-    items: ['Git', 'Linux', 'SolidWorks', 'Onshape', 'Solid Edge', 'Raspberry Pi', 'Arduino', 'React', 'Tailwind CSS', 'GSAP', 'Unity'],
+    items: ['Git', 'Linux', 'SolidWorks', 'Onshape', 'Fusion', 'Solid Edge', 'Multimeter', 'Raspberry Pi', 'Arduino'],
   },
 ];
 

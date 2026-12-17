@@ -5,7 +5,7 @@ export default function Contact() {
   return (
     <>
       <section id="contact" aria-labelledby="contact-heading" className="sheet py-14 md:py-20">
-        <SectionHeader index="07" title="Contact" headingId="contact-heading" />
+        <SectionHeader title="Contact" headingId="contact-heading" />
 
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">

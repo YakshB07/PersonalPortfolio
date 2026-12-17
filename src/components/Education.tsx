@@ -4,7 +4,7 @@ import { SectionHeader } from './ui/SectionHeader';
 export default function Education() {
   return (
     <section id="education" aria-labelledby="education-heading" className="sheet py-14 md:py-20">
-      <SectionHeader index="01" title="Education" headingId="education-heading" />
+      <SectionHeader title="Education" headingId="education-heading" />
       <div className="grid gap-6 md:grid-cols-12">
         <div className="md:col-span-7">
           <p className="text-2xl font-semibold md:text-3xl">{education.school}</p>
