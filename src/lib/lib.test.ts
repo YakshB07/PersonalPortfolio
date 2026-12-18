@@ -44,9 +44,7 @@ describe('resume data', () => {
     }
   });
 
-  it('lists robotics and controls projects before the rest', () => {
-    const firstNonFeatured = projects.findIndex((p) => !p.featured);
-    expect(projects.slice(firstNonFeatured).every((p) => !p.featured)).toBe(true);
-    expect(projects.slice(0, 2).map((p) => p.id)).toEqual(['drone', 'plastic']);
+  it('lists only the drone and plastic projects, drone first', () => {
+    expect(projects.map((p) => p.id)).toEqual(['drone', 'plastic']);
   });
 });

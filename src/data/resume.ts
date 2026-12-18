@@ -2,25 +2,10 @@
 // Every section of the site (and the HTML resume) reads from here.
 // Rule: only facts Yaksh has provided. Unknowns are marked TODO, never guessed.
 
-import apple1 from '../assets/optimized/apple1.webp';
-import apple1Thumb from '../assets/optimized/apple1-thumb.webp';
-import apple2 from '../assets/optimized/apple2.webp';
-import apple3 from '../assets/optimized/apple3.webp';
 import dof from '../assets/optimized/dof.webp';
 import dof2 from '../assets/optimized/dof2.webp';
 import dof2Thumb from '../assets/optimized/dof2-thumb.webp';
 import dof3 from '../assets/dof3.mp4';
-import clash1 from '../assets/optimized/clash1.webp';
-import clash1Thumb from '../assets/optimized/clash1-thumb.webp';
-import clash2 from '../assets/optimized/clash2.webp';
-import clash3 from '../assets/optimized/clash3.webp';
-import godofwar1 from '../assets/optimized/godofwar1.webp';
-import godofwar1Thumb from '../assets/optimized/godofwar1-thumb.webp';
-import godofwar2 from '../assets/optimized/godofwar2.webp';
-import godofwar3 from '../assets/godofwar3.mp4';
-import traffic1 from '../assets/optimized/traffic1.webp';
-import traffic1Thumb from '../assets/optimized/traffic1-thumb.webp';
-import traffic2 from '../assets/optimized/traffic2.webp';
 import plastic1 from '../assets/optimized/plastic1.webp';
 import plastic1Thumb from '../assets/optimized/plastic1-thumb.webp';
 import plastic2 from '../assets/optimized/plastic2.webp';
@@ -77,7 +62,6 @@ export interface Project {
   github?: string;
   media: Media[];
   thumb?: string;
-  featured: boolean;
 }
 
 export interface SkillGroup {
@@ -213,7 +197,6 @@ export const projects: Project[] = [
     title: '3-DOF Drone Stabilization',
     tag: 'University of Windsor', // TODO(yaksh): confirm where this project was done
     dates: 'Jun 2025 – Aug 2025',
-    featured: true,
     caseStudy: {
       problem:
         'Keep a 3-DOF drone stable across roll, pitch, and yaw during multi-directional maneuvers.',
@@ -241,7 +224,6 @@ export const projects: Project[] = [
     title: 'Ocean Plastic Waste Detection',
     tag: 'Group project',
     dates: 'May 5, 2024',
-    featured: true,
     caseStudy: {
       problem: 'Plastic waste underwater is hard to find, which slows cleanup efforts.',
       built:
@@ -271,106 +253,7 @@ export const projects: Project[] = [
       { type: 'image', url: plastic4, alt: 'Ocean plastic detection project screenshot' },
     ],
   },
-  {
-    id: 'traffic-light',
-    title: '4-Way Traffic Light System',
-    tag: 'Group project',
-    dates: 'June 2 – June 15, 2024',
-    featured: false,
-    overview:
-      'Built a real-world 4-way traffic light system using Arduino, simulating realistic traffic signals and pedestrian crossings.',
-    bullets: [
-      'Circuit design with LEDs, switches, and realistic signal layout',
-      'Arduino program implementing timed traffic light sequences',
-      'Pedestrian crossing logic and interactive start/stop controls',
-      'Realistic simulation of traffic flow and light transitions',
-      'Circuit wiring optimized for durability and presentation',
-      'Fully tested system for consistent performance',
-    ],
-    tech: ['Arduino', 'C++', 'Electronics', 'Circuit Design'],
-    github: 'https://github.com/YakshB07/4-way-traffic-light',
-    thumb: traffic1Thumb,
-    media: [
-      { type: 'image', url: traffic1, alt: 'Arduino on a breadboard wired to four LED traffic signals' },
-      { type: 'image', url: traffic2, alt: '4-way traffic light circuit' },
-    ],
-  },
-  {
-    id: 'apple-website',
-    title: 'Apple Website Clone',
-    tag: 'Solo project',
-    dates: 'July 10, 2024 – Nov 11, 2024',
-    featured: false,
-    overview:
-      "Recreated Apple's website from scratch, building a fully interactive and responsive web experience with smooth animations and dynamic content.",
-    bullets: [
-      '100% custom React components for dynamic content rendering',
-      'Tailwind CSS for responsive, consistent design across devices',
-      'GSAP animations for smooth scrolling, hover effects, and transitions',
-      'Interactive product cards with hover and click animations',
-      'Custom navigation with responsive layout and menu interactions',
-      'Performance optimizations for smooth page loading',
-      'Fully tested across multiple browsers and devices',
-    ],
-    tech: ['React', 'Tailwind CSS', 'GSAP', 'JavaScript', 'HTML5', 'CSS3'],
-    github: 'https://github.com/YakshB07/Apple-website',
-    thumb: apple1Thumb,
-    media: [
-      { type: 'image', url: apple1, alt: 'Apple website clone hero section' },
-      { type: 'image', url: apple2, alt: 'Apple website clone product section' },
-      { type: 'image', url: apple3, alt: 'Apple website clone feature section' },
-    ],
-  },
-  {
-    id: 'god-of-war',
-    title: '2D God of War Remake',
-    tag: 'Group project',
-    dates: 'May 20, 2024 – June 17, 2024',
-    featured: false,
-    overview:
-      'Recreated a 2D version of "God of War" in Processing (Java), implementing core gameplay mechanics and character interactions.',
-    bullets: [
-      'Combat system with responsive player movement and attack mechanics',
-      'Over 50 custom assets integrated into the game environment',
-      'Smooth animations for fighting, movement, and environmental interactions',
-      'Collision detection for character-environment and character-enemy interactions',
-      'Implemented multiple levels with progressive difficulty',
-      'Optimized game loop for smooth performance',
-    ],
-    tech: ['Java', 'Processing', 'Game Design', 'OOP'],
-    github: 'https://github.com/YakshB07',
-    thumb: godofwar1Thumb,
-    media: [
-      { type: 'image', url: godofwar1, alt: '2D God of War remake gameplay' },
-      { type: 'image', url: godofwar2, alt: '2D God of War remake gameplay' },
-      { type: 'video', url: godofwar3, alt: '2D God of War remake gameplay video' },
-    ],
-  },
-  {
-    id: 'clash-royale',
-    title: 'Clash Royale Remake',
-    tag: 'Group project',
-    dates: 'May 15, 2025 – June 18, 2025',
-    featured: false,
-    overview:
-      'Created a Python version of Clash Royale with AI-controlled opponents, including smart path planning for computer characters.',
-    bullets: [
-      'AI path planning and combat strategy for computer characters',
-      'Custom game board layout with strategic unit placement',
-      'Real-time interactions between player and AI units',
-      'Game mechanics to handle multiple units, attacks, and defenses simultaneously',
-      'Implemented scoring, health, and win-condition logic',
-      'Optimized AI decision-making for fast, responsive gameplay',
-    ],
-    tech: ['Python', 'AI/ML', 'Pathfinding Algorithms', 'Pygame'],
-    github: 'https://github.com/YakshB07/CR-Grade11FSE',
-    thumb: clash1Thumb,
-    media: [
-      { type: 'image', url: clash1, alt: 'Clash Royale remake game board' },
-      { type: 'image', url: clash2, alt: 'Clash Royale remake gameplay' },
-      { type: 'image', url: clash3, alt: 'Clash Royale remake gameplay' },
-    ],
-  },
+  // TODO(yaksh): 12-servo quadruped robot (Raspberry Pi + Python) may go here later.
 ];
 
 /* ----------------------------------------------------------------- skills */
